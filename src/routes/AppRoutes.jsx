@@ -11,6 +11,7 @@ import About from "../pages/About";
 import Contact from "../pages/Contact";
 import RequestDrawing from "../pages/RequestDrawing";
 import Profile from "../pages/Profile";
+import ProtectedRoute from "../components/ProtectedRoute";
 
 function AppRoutes() {
     return (
@@ -20,7 +21,14 @@ function AppRoutes() {
                 <Route path="/gallery" element={<Gallery />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/contact" element={<Contact />} />
-                <Route path="/request" element={<RequestDrawing />} />
+                <Route
+                    path="/request"
+                    element={
+                        <ProtectedRoute>
+                            <RequestDrawing />
+                        </ProtectedRoute>
+                    }
+                />
                 <Route path="/login" element={<Login />} />
                 <Route path="/set-password" element={<SetPassword />} />
                 <Route path="/welcome" element={<Welcome />} />

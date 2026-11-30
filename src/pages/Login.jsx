@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import "./Login.css";
 
@@ -55,6 +55,9 @@ function getPasswordStrength(password) {
 
 function Login() {
     const navigate = useNavigate();
+    const location = useLocation();
+
+    const redirectTo = location.state?.from?.pathname || "/";
     const { signup, login, loginWithGoogle, resetPassword } = useAuth();
 
     const [isSignup, setIsSignup] = useState(false);
@@ -81,7 +84,7 @@ function Login() {
                 navigate("/welcome");
             } else {
                 await login(email.trim(), password);
-                navigate("/");
+                navigate(redirectTo, { replace: true });
             }
         } catch (err) {
             const messages = {
@@ -114,7 +117,7 @@ function Login() {
 
         try {
             await loginWithGoogle();
-            navigate("/");
+            navigate(redirectTo, { replace: true });
         } catch (err) {
             setError(
                 err.code === "auth/popup-closed-by-user"
