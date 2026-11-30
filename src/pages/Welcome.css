@@ -1,0 +1,160 @@
+.welcome-page {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 24px;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(196, 151, 79, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(196, 151, 79, 0.10), transparent 35%),
+        #11100e;
+    color: #f6f0e6;
+    text-align: center;
+}
+
+.welcome-content {
+    width: 100%;
+    max-width: 760px;
+    margin: auto;
+}
+
+.welcome-star {
+    display: inline-block;
+    color: #d6ad69;
+    font-size: 42px;
+    margin-bottom: 25px;
+    animation: welcomeGlow 3s ease-in-out infinite;
+}
+
+.welcome-eyebrow {
+    color: #d6ad69;
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+.welcome-content h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(38px, 6vw, 70px);
+    font-weight: 500;
+    line-height: 1.15;
+    margin: 0 auto 25px;
+}
+
+.welcome-content h1 span {
+    color: #d6ad69;
+    display: block;
+}
+
+.welcome-description {
+    max-width: 610px;
+    margin: 0 auto;
+    color: #c6bcae;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.welcome-divider {
+    width: 65px;
+    height: 1px;
+    background: #c69d5d;
+    margin: 35px auto;
+}
+
+.welcome-note {
+    color: #e2d5c2;
+    font-family: "Playfair Display", serif;
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+.welcome-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 15px 28px;
+    background: #d6ad69;
+    color: #17130e;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: 0.3s ease;
+}
+
+.welcome-button:hover {
+    background: #f0d39f;
+    transform: translateY(-3px);
+}
+
+.welcome-button span {
+    font-size: 18px;
+}
+
+.welcome-home {
+    display: block;
+    width: fit-content;
+    margin: 20px auto 0;
+    color: #c6bcae;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.welcome-home:hover {
+    color: #d6ad69;
+}
+
+.welcome-footer {
+    position: absolute;
+    bottom: 25px;
+    color: #82796d;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+@keyframes welcomeGlow {
+
+    0%,
+    100% {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.12);
+    }
+}
+
+@media (max-width: 600px) {
+    .welcome-page {
+        padding: 45px 22px 80px;
+    }
+
+    .welcome-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2.5px;
+    }
+
+    .welcome-description {
+        font-size: 14px;
+    }
+
+    .welcome-note {
+        font-size: 17px;
+    }
+
+    .welcome-footer {
+        font-size: 8px;
+        letter-spacing: 1px;
+        bottom: 18px;
+    }
+}

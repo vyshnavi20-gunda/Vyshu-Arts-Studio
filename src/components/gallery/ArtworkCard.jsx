@@ -1,33 +1,41 @@
 
 import "./ArtworkCard.css";
-import { FaHeart, FaDownload } from "react-icons/fa";
+import { FaDownload } from "react-icons/fa";
 import { motion } from "framer-motion";
+import LikeButton from "./LikeButton";
 
-function ArtworkCard({ artwork }) {
+function ArtworkCard({ artwork, onOpen }) {
     return (
         <motion.div
             className="art-card"
-            whileHover={{ scale: 1.04 }}
+            whileHover={{ y: -6 }}
             transition={{ duration: 0.3 }}
         >
-            <img
-                src={artwork.image}
-                alt={artwork.title}
-                loading="lazy"
-            />
+            <button
+                type="button"
+                className="art-preview-trigger"
+                onClick={onOpen}
+                aria-label={`View ${artwork.title} in full size`}
+            >
+                <img
+                    src={artwork.image}
+                    alt={artwork.title}
+                    loading="lazy"
+                />
+
+                <span className="art-view-overlay">
+                    View Artwork
+                </span>
+            </button>
 
             <div className="art-content">
                 <h3>{artwork.title}</h3>
 
                 <div className="art-actions">
-                    <button
-                        className="like-btn"
-                        type="button"
-                        aria-label={`Likes for ${artwork.title}`}
-                    >
-                        <FaHeart />
-                        {artwork.likes}
-                    </button>
+                    <LikeButton
+                        initialLikes={artwork.likes || 0}
+                        artworkTitle={artwork.title}
+                    />
 
                     <a
                         className="download-btn"

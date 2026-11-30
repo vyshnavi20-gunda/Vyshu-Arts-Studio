@@ -119,7 +119,7 @@ function RequestForm() {
                         name="name"
                         value={formData.name}
                         onChange={handleChange}
-                        maxLength={120}
+                        maxLength={100}
                         required
                     />
 
@@ -162,7 +162,7 @@ function RequestForm() {
                         name="budget"
                         value={formData.budget}
                         onChange={handleChange}
-                        maxLength={80}
+                        maxLength={30}
                         required
                     />
 
@@ -172,7 +172,7 @@ function RequestForm() {
                         rows="6"
                         value={formData.message}
                         onChange={handleChange}
-                        maxLength={5000}
+                        maxLength={2000}
                         required
                     />
 

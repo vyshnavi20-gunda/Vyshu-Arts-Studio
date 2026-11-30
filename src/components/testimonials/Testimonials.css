@@ -1,157 +1,314 @@
-/* =================================
+/* =========================================
    VYSHU ARTS STUDIO - TESTIMONIALS
-================================= */
+   LUXURY EDITORIAL DESIGN
+========================================= */
 
 .testimonials-section {
-    width: 100%;
-    max-width: var(--content-width);
+    position: relative;
+    isolation: isolate;
 
-    margin-inline: auto;
+    width: 100%;
     padding: var(--section-space) var(--page-gutter);
 
-    text-align: center;
+    overflow: hidden;
 
-    background: var(--bg);
+    background:
+        radial-gradient(circle at 90% 15%,
+            rgba(214, 173, 98, 0.07),
+            transparent 35%),
+        var(--bg);
+
     color: var(--text-color);
-
-    transition:
-        background-color 0.3s ease,
-        color 0.3s ease;
 }
 
-/* SECTION LABEL */
+.testimonials-inner {
+    width: 100%;
+    max-width: 1450px;
+    margin: 0 auto;
+}
 
-.testimonials-section h4 {
-    font-family: "Inter", sans-serif;
+/* HEADING */
+
+.testimonials-heading {
+    max-width: 800px;
+    margin: 0 auto 75px;
+    text-align: center;
+}
+
+.testimonial-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
 
     color: var(--gold);
-    font-size: 13px;
-    font-weight: 700;
 
-    letter-spacing: 2.5px;
-    margin-bottom: 20px;
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
 }
 
-/* MAIN HEADING */
+.testimonial-eyebrow span {
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+}
 
-.testimonials-section h2 {
-    font-family: "Poppins", sans-serif;
-
-    font-size: clamp(36px, 5vw, 55px);
-    font-weight: 700;
-
-    letter-spacing: -1.2px;
-    line-height: 1.25;
+.testimonials-heading h2 {
+    margin: 25px 0 18px;
 
     color: var(--text-h);
-
-    margin-bottom: clamp(36px, 5vw, 70px);
+    font-family: var(--heading);
+    font-size: clamp(38px, 5vw, 65px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
 }
 
-.testimonials-section h2 span {
+.testimonials-heading h2 span {
+    display: inline;
     color: var(--gold);
+    font-style: italic;
 }
 
-/* REVIEWS GRID */
+.testimonials-heading>p {
+    max-width: 600px;
+    margin: 0 auto;
+
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* REVIEW GRID */
 
 .reviews-container {
     display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 
-    grid-template-columns: repeat(auto-fit,
-            minmax(320px, 1fr));
-
-    gap: 35px;
+    gap: 25px;
+    align-items: stretch;
 }
 
 /* REVIEW CARD */
 
 .review-card {
-    background: var(--card-bg);
+    position: relative;
 
-    padding: clamp(26px, 3vw, 40px);
-    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+
+    min-height: 290px;
+    padding: 32px;
 
     border: 1px solid var(--border-color);
+    border-radius: 5px;
+
+    background:
+        linear-gradient(145deg,
+            rgba(214, 173, 98, 0.055),
+            transparent 65%),
+        var(--card-bg);
 
     box-shadow: var(--shadow);
 
     transition:
-        background-color 0.3s ease,
-        border-color 0.3s ease,
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
 }
 
 .review-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 0 30px rgba(255, 183, 3, 0.15);
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.16);
 }
 
-/* STAR RATINGS */
-
-.stars {
+.review-card-top {
     display: flex;
-    justify-content: center;
-    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
 
+    margin-bottom: 30px;
+}
+
+.review-quote-icon {
     color: var(--gold);
-    font-size: 20px;
-
-    margin-bottom: 25px;
+    font-size: 24px;
+    opacity: 0.85;
 }
 
 /* REVIEW TEXT */
 
-.review-card p {
-    font-family: "Inter", sans-serif;
+.review-text {
+    flex: 1;
 
-    color: var(--muted);
+    margin: 0 0 28px;
 
+    color: var(--text-color);
+    font-family: var(--heading);
+    font-size: 18px;
+    font-style: italic;
     line-height: 1.85;
-    margin-bottom: 25px;
-
-    font-size: 16px;
-    font-weight: 400;
 }
 
-/* CUSTOMER NAME */
+/* DIVIDER */
 
-.review-card h3 {
-    font-family: "Poppins", sans-serif;
+.review-divider {
+    width: 100%;
+    height: 1px;
+
+    margin-bottom: 22px;
+
+    background: var(--border-color);
+}
+
+/* AUTHOR */
+
+.review-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.review-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+
+    background: rgba(214, 173, 98, 0.1);
+
+    color: var(--gold);
+    font-family: var(--heading);
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.review-author-info h3 {
+    margin: 0 0 5px;
 
     color: var(--text-h);
-
-    font-size: 20px;
-    font-weight: 600;
-
-    letter-spacing: -0.3px;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 700;
 }
 
-/* LIGHT MODE */
+.review-author-info span {
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+/* FOOTER MESSAGE */
+
+.testimonials-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    margin-top: 75px;
+}
+
+.testimonials-footer span {
+    width: 45px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.testimonials-footer p {
+    margin: 0;
+
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* LIGHT THEME */
+
+:root.light-theme .testimonials-section {
+    background:
+        radial-gradient(circle at 90% 15%,
+            rgba(169, 121, 50, 0.08),
+            transparent 35%),
+        var(--bg);
+}
 
 :root.light-theme .review-card {
-    box-shadow: 0 8px 24px rgba(90, 60, 20, 0.07);
+    box-shadow: 0 10px 30px rgba(90, 60, 20, 0.06);
 }
 
-/* DARK MODE */
+/* TABLET */
 
-:root:not(.light-theme) .review-card {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+@media (max-width: 1000px) {
+    .reviews-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
 }
 
 /* MOBILE */
 
-@media (max-width: 640px) {
+@media (max-width: 600px) {
+    .testimonials-heading {
+        margin-bottom: 45px;
+    }
+
+    .testimonials-heading h2 {
+        font-size: 39px;
+        letter-spacing: -0.8px;
+    }
+
+    .testimonials-heading>p {
+        font-size: 14px;
+    }
+
     .reviews-container {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 18px;
     }
 
-    .testimonials-section h2 {
-        letter-spacing: -0.6px;
+    .review-card {
+        min-height: 260px;
+        padding: 26px;
     }
 
-    .review-card p {
-        font-size: 15px;
+    .review-text {
+        font-size: 17px;
+    }
+
+    .testimonials-footer {
+        gap: 9px;
+        margin-top: 50px;
+    }
+
+    .testimonials-footer span {
+        width: 20px;
+    }
+
+    .testimonials-footer p {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .review-card {
+        transition: none;
     }
 }

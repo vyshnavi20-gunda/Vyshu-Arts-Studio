@@ -1,0 +1,442 @@
+/* =========================================
+   VYSHU ARTS STUDIO
+   PERSONAL ARTIST STORY
+========================================= */
+
+.artist-story {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-height: 90vh;
+    scroll-margin-top: 100px;
+
+    padding: clamp(85px, 10vw, 135px) var(--page-gutter);
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 10% 80%,
+            rgba(255, 173, 0, 0.07),
+            transparent 35%),
+        var(--bg-secondary);
+
+    color: var(--text-color);
+}
+
+.story-background-circle {
+    position: absolute;
+    z-index: -1;
+
+    width: 550px;
+    height: 550px;
+
+    right: -320px;
+    top: 15%;
+
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+/* MAIN CONTAINER */
+
+.artist-story-inner {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   HEADING
+========================================= */
+
+.story-heading {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.story-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    color: var(--gold);
+
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+.story-eyebrow svg {
+    font-size: 15px;
+}
+
+.story-heading h2 {
+    margin: 22px 0;
+
+    color: var(--text-h);
+
+    font-family: var(--heading);
+    font-size: clamp(42px, 6vw, 70px);
+    font-weight: 600;
+
+    line-height: 1.2;
+    letter-spacing: -2px;
+}
+
+.story-heading h2 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.story-heading>p {
+    color: var(--muted);
+
+    font-family: var(--sans);
+    font-size: 16px;
+
+    line-height: 1.8;
+}
+
+/* =========================================
+   MAIN TWO-COLUMN LAYOUT
+========================================= */
+
+.story-main {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr) minmax(0, 1fr);
+
+    gap: clamp(25px, 5vw, 65px);
+
+    align-items: stretch;
+}
+
+/* =========================================
+   ABOUT ME
+========================================= */
+
+.story-about {
+    padding: clamp(25px, 4vw, 45px) 0;
+}
+
+.story-label {
+    display: block;
+
+    margin-bottom: 20px;
+
+    color: var(--gold);
+
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+.story-about h3 {
+    margin: 0 0 25px;
+
+    color: var(--text-h);
+
+    font-family: var(--heading);
+    font-size: clamp(32px, 4vw, 47px);
+    font-weight: 600;
+
+    line-height: 1.3;
+    letter-spacing: -1px;
+}
+
+.story-about h3 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.story-about>p {
+    margin-bottom: 20px;
+
+    color: var(--muted);
+
+    font-family: var(--sans);
+    font-size: 15px;
+
+    line-height: 2;
+}
+
+/* PERSONAL QUOTE */
+
+.story-personal-quote {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+
+    margin-top: 32px;
+    padding: 22px;
+
+    border-left: 2px solid var(--gold);
+
+    background: var(--card-bg);
+}
+
+.story-personal-quote svg {
+    flex-shrink: 0;
+
+    margin-top: 5px;
+
+    color: var(--gold);
+    font-size: 19px;
+}
+
+.story-personal-quote p {
+    margin: 0;
+
+    color: var(--text-color);
+
+    font-family: var(--heading);
+    font-size: 15px;
+
+    font-style: italic;
+    line-height: 1.8;
+}
+
+/* =========================================
+   ARTISTIC QUOTE PANEL
+========================================= */
+
+.story-art-panel {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-height: 430px;
+
+    padding: clamp(30px, 4vw, 55px);
+
+    overflow: hidden;
+
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+
+    background:
+        radial-gradient(circle at 100% 0%,
+            rgba(255, 173, 0, 0.12),
+            transparent 45%),
+        var(--card-bg);
+
+    box-shadow: var(--shadow);
+
+    transition:
+        border-color 0.4s ease,
+        transform 0.4s ease;
+}
+
+.story-art-panel:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+}
+
+.story-art-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 55px;
+    height: 55px;
+
+    margin-bottom: 35px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+
+    color: var(--gold);
+    font-size: 22px;
+}
+
+.story-art-panel h3 {
+    margin: 0 0 30px;
+
+    color: var(--text-h);
+
+    font-family: var(--heading);
+    font-size: clamp(29px, 3.5vw, 42px);
+    font-weight: 500;
+
+    line-height: 1.35;
+}
+
+.story-art-panel h3 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+/* TWO ART LINES */
+
+.story-art-lines p {
+    color: var(--text-color);
+
+    font-family: var(--heading);
+    font-size: clamp(15px, 1.5vw, 18px);
+
+    font-style: italic;
+    line-height: 1.9;
+}
+
+.story-art-lines div {
+    width: 45px;
+    height: 1px;
+
+    margin: 22px 0;
+
+    background: var(--gold);
+}
+
+/* SIGNATURE */
+
+.story-art-signature {
+    margin-top: 30px;
+
+    color: var(--muted);
+
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: 2.5px;
+}
+
+/* =========================================
+   BOTTOM MESSAGE
+========================================= */
+
+.story-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 17px;
+
+    margin-top: 80px;
+}
+
+.story-bottom span {
+    width: 45px;
+    height: 1px;
+
+    background: var(--gold);
+}
+
+.story-bottom p {
+    margin: 0;
+
+    color: var(--muted);
+
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 600;
+
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* =========================================
+   LIGHT THEME
+========================================= */
+
+:root.light-theme .artist-story {
+    background:
+        radial-gradient(circle at 10% 80%,
+            rgba(169, 121, 50, 0.08),
+            transparent 35%),
+        var(--bg-secondary);
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 850px) {
+    .story-main {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .story-about {
+        padding: 15px 0;
+    }
+
+    .story-art-panel {
+        min-height: 380px;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 550px) {
+    .artist-story {
+        padding: 75px 20px;
+    }
+
+    .story-heading {
+        margin-bottom: 50px;
+    }
+
+    .story-heading h2 {
+        font-size: 42px;
+        letter-spacing: -1px;
+    }
+
+    .story-heading>p {
+        font-size: 14px;
+    }
+
+    .story-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .story-about h3 {
+        font-size: 34px;
+    }
+
+    .story-about>p {
+        font-size: 14px;
+    }
+
+    .story-art-panel {
+        min-height: 390px;
+        padding: 27px;
+    }
+
+    .story-bottom {
+        gap: 9px;
+        margin-top: 50px;
+    }
+
+    .story-bottom span {
+        width: 20px;
+    }
+
+    .story-bottom p {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .story-art-panel {
+        transition: none;
+    }
+}

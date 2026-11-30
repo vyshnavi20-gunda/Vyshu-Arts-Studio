@@ -1,16 +1,21 @@
 
 import "./Navbar.css";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
     FaPaintBrush,
     FaMoon,
     FaSun,
     FaBars,
     FaTimes,
+    FaUserCircle
 } from "react-icons/fa";
 import { useEffect, useState } from "react";
+import { useAuth } from "../../context/AuthContext";
 
 function Navbar() {
+    const { user, loading, logout } = useAuth();
+    const navigate = useNavigate();
+
     const [darkMode, setDarkMode] = useState(() => {
         return localStorage.getItem("vyshu-theme") !== "light";
     });
@@ -31,6 +36,21 @@ function Navbar() {
 
     const toggleTheme = () => {
         setDarkMode((previous) => !previous);
+    };
+
+    const handleLogout = async () => {
+        try {
+            await logout();
+            setMobileOpen(false);
+            navigate("/login");
+        } catch (error) {
+            console.error("Logout failed:", error);
+            alert("Unable to log out. Please try again.");
+        }
+    };
+
+    const closeMobileMenu = () => {
+        setMobileOpen(false);
     };
 
     useEffect(() => {
@@ -87,6 +107,30 @@ function Navbar() {
                 <Link to="/request">
                     <button className="hire-btn">Hire Me</button>
                 </Link>
+
+                {!loading && (
+                    user ? (
+                        <>
+                            <Link to="/profile" className="account-link">
+                                <FaUserCircle />
+                                My Account
+                            </Link>
+
+                            <button
+                                className="hire-btn logout-btn"
+                                onClick={handleLogout}
+                            >
+                                Logout
+                            </button>
+                        </>
+                    ) : (
+                        <Link to="/login">
+                            <button className="hire-btn">
+                                Login / Sign Up
+                            </button>
+                        </Link>
+                    )
+                )}
             </div>
 
             {mobileOpen && (
@@ -99,10 +143,7 @@ function Navbar() {
                             ["Contact", "/contact"],
                         ].map(([label, path]) => (
                             <li key={path}>
-                                <Link
-                                    to={path}
-                                    onClick={() => setMobileOpen(false)}
-                                >
+                                <Link to={path} onClick={closeMobileMenu}>
                                     {label}
                                 </Link>
                             </li>
@@ -120,10 +161,41 @@ function Navbar() {
 
                         <Link
                             to="/request"
-                            onClick={() => setMobileOpen(false)}
+                            onClick={closeMobileMenu}
                         >
                             <button className="hire-btn">Hire Me</button>
                         </Link>
+
+                        {!loading && (
+                            user ? (
+                                <>
+                                    <Link
+                                        to="/profile"
+                                        className="account-link"
+                                        onClick={closeMobileMenu}
+                                    >
+                                        <FaUserCircle />
+                                        My Account
+                                    </Link>
+
+                                    <button
+                                        className="hire-btn logout-btn"
+                                        onClick={handleLogout}
+                                    >
+                                        Logout
+                                    </button>
+                                </>
+                            ) : (
+                                <Link
+                                    to="/login"
+                                    onClick={closeMobileMenu}
+                                >
+                                    <button className="hire-btn">
+                                        Login / Sign Up
+                                    </button>
+                                </Link>
+                            )
+                        )}
                     </div>
                 </div>
             )}

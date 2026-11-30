@@ -11,39 +11,61 @@ export default async function handler(req, res) {
         });
     }
 
-    const { name, email, artwork, budget, message } = req.body || {};
+    const {
+        name,
+        email,
+        artwork,
+        budget,
+        message
+    } = req.body || {};
+
+    const fields = {
+        name,
+        email,
+        artwork,
+        budget,
+        message
+    };
+
+    for (const value of Object.values(fields)) {
+        if (typeof value !== "string" || !value.trim()) {
+            return res.status(400).json({
+                error: "Please fill in all details."
+            });
+        }
+    }
+
+    const clean = {
+        name: name.trim(),
+        email: email.trim().toLowerCase(),
+        artwork: artwork.trim(),
+        budget: budget.trim(),
+        message: message.trim()
+    };
 
     if (
-        !name?.trim() ||
-        !email?.trim() ||
-        !artwork?.trim() ||
-        !budget?.trim() ||
-        !message?.trim()
+        clean.name.length > 100 ||
+        clean.email.length > 254 ||
+        clean.artwork.length > 100 ||
+        clean.budget.length > 30 ||
+        clean.message.length > 2000
     ) {
         return res.status(400).json({
-            error: "Please fill in all details."
+            error: "One or more fields exceed the allowed length."
         });
     }
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (!emailPattern.test(email.trim())) {
+    if (!emailPattern.test(clean.email)) {
         return res.status(400).json({
             error: "Please enter a valid email."
         });
     }
 
     try {
-        // First save the request in Neon
-        const savedRequest = await saveArtRequest({
-            name: name.trim(),
-            email: email.trim(),
-            artwork: artwork.trim(),
-            budget: budget.trim(),
-            message: message.trim()
-        });
+        const savedRequest = await saveArtRequest(clean);
 
-        // Then send an email notification
         try {
             await resend.emails.send({
                 from: "Vyshu Arts Studio <onboarding@resend.dev>",
@@ -51,11 +73,11 @@ export default async function handler(req, res) {
                 subject: "New Artwork Request Received!",
                 html: `
                     <h2>New Artwork Request 🎨</h2>
-                    <p><strong>Name:</strong> ${escapeHtml(name.trim())}</p>
-                    <p><strong>Email:</strong> ${escapeHtml(email.trim())}</p>
-                    <p><strong>Artwork:</strong> ${escapeHtml(artwork.trim())}</p>
-                    <p><strong>Budget:</strong> ${escapeHtml(budget.trim())}</p>
-                    <p><strong>Message:</strong> ${escapeHtml(message.trim())}</p>
+                    <p><strong>Name:</strong> ${escapeHtml(clean.name)}</p>
+                    <p><strong>Email:</strong> ${escapeHtml(clean.email)}</p>
+                    <p><strong>Artwork:</strong> ${escapeHtml(clean.artwork)}</p>
+                    <p><strong>Budget:</strong> ${escapeHtml(clean.budget)}</p>
+                    <p><strong>Message:</strong> ${escapeHtml(clean.message)}</p>
                     <p>Log in to your studio dashboard to review this request.</p>
                 `
             });
@@ -68,7 +90,7 @@ export default async function handler(req, res) {
         return res.status(201).json({
             success: true,
             message: "Your artwork request was submitted!",
-            request: savedRequest[0]
+            requestId: savedRequest[0]?.id
         });
 
     } catch (error) {
