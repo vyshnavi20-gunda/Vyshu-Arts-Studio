@@ -1,5 +1,6 @@
 
 import { saveArtRequest } from "../server/database.js";
+import { adminAuth } from "../server/firebaseAdmin.js";
 import { Resend } from "resend";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -8,6 +9,28 @@ export default async function handler(req, res) {
     if (req.method !== "POST") {
         return res.status(405).json({
             error: "Method not allowed"
+        });
+    }
+
+    // Verify Firebase authentication
+    const authHeader = req.headers.authorization || "";
+
+    if (!authHeader.startsWith("Bearer ")) {
+        return res.status(401).json({
+            error: "Please log in to submit an artwork request."
+        });
+    }
+
+    let decodedToken;
+
+    try {
+        const idToken = authHeader.slice(7);
+        decodedToken = await adminAuth.verifyIdToken(idToken);
+    } catch (error) {
+        console.error("Firebase token verification failed:", error);
+
+        return res.status(401).json({
+            error: "Your login session is invalid or expired. Please log in again."
         });
     }
 

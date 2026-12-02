@@ -5,7 +5,8 @@ import ChatBot from "../components/chatbot/ChatBot";
 import AboutSection from "../components/about/AboutSection";
 import Testimonials from "../components/testimonials/Testimonials";
 import Footer from "../components/footer/Footer";
-import RequestForm from "../components/request/RequestForm";
+
+
 
 function Home() {
     return (
@@ -15,7 +16,6 @@ function Home() {
             <GalleryGrid />
             <AboutSection />
             <Testimonials />
-            <RequestForm />
             <Footer />
             <ChatBot />
         </>

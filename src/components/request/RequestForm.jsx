@@ -2,6 +2,7 @@
 import "./RequestForm.css";
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { useAuth } from "../../context/AuthContext";
 
 const initialForm = {
     name: "",
@@ -12,6 +13,8 @@ const initialForm = {
 };
 
 function RequestForm() {
+    const { user } = useAuth();
+
     const [formData, setFormData] = useState(initialForm);
     const [loading, setLoading] = useState(false);
     const [feedback, setFeedback] = useState({
@@ -30,6 +33,14 @@ function RequestForm() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+
+        if (!user) {
+            setFeedback({
+                type: "error",
+                message: "Please log in to submit an artwork request.",
+            });
+            return;
+        }
 
         const data = Object.fromEntries(
             Object.entries(formData).map(([key, value]) => [
@@ -58,10 +69,13 @@ function RequestForm() {
         setFeedback({ type: "", message: "" });
 
         try {
+            const idToken = await user.getIdToken();
+
             const response = await fetch("/api/requests", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
+                    Authorization: `Bearer ${idToken}`,
                 },
                 body: JSON.stringify(data),
             });
@@ -112,7 +126,6 @@ function RequestForm() {
                 </h2>
 
                 <form onSubmit={handleSubmit}>
-
                     <input
                         type="text"
                         placeholder="Your Name"
@@ -187,11 +200,8 @@ function RequestForm() {
                     )}
 
                     <button type="submit" disabled={loading}>
-                        {loading
-                            ? "Submitting..."
-                            : "Submit Request"}
+                        {loading ? "Submitting..." : "Submit Request"}
                     </button>
-
                 </form>
             </motion.div>
         </section>

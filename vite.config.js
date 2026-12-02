@@ -112,6 +112,30 @@ function apiPlugin(apiKey, resendApiKey) {
             }
 
             try {
+                // Verify Firebase authentication
+                const authHeader = req.headers.authorization || "";
+
+                if (!authHeader.startsWith("Bearer ")) {
+                    return sendJson(res, 401, {
+                        error: "Please log in to submit an artwork request."
+                    });
+                }
+
+                try {
+                    const { adminAuth } = await import("./server/firebaseAdmin.js");
+
+                    const idToken = authHeader.slice(7);
+
+                    await adminAuth.verifyIdToken(idToken);
+
+                } catch (authError) {
+                    console.error("Firebase authentication failed:", authError);
+
+                    return sendJson(res, 401, {
+                        error: "Your login session is invalid or expired. Please log in again."
+                    });
+                }
+
                 const body = await readBody(req);
 
                 const data = {
@@ -377,7 +401,10 @@ export default defineConfig(({ mode }) => {
     for (const key of [
         "DATABASE_URL",
         "ADMIN_PASSWORD",
-        "ADMIN_SESSION_SECRET"
+        "ADMIN_SESSION_SECRET",
+        "FIREBASE_PROJECT_ID",
+        "FIREBASE_CLIENT_EMAIL",
+        "FIREBASE_PRIVATE_KEY"
     ]) {
         if (env[key]) {
             process.env[key] = env[key];
